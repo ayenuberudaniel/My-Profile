@@ -191,7 +191,7 @@ body {
 
 .login-card label {
   display: block;
-  font-size: 23px;
+  font-size: 18px;
   color: var(--login-card-label);
   margin-bottom: 6px;
   margin-top: 16px;
@@ -240,6 +240,27 @@ body {
 .login-card input:focus {
   outline: none;
   border-color: var(--brand-blue);
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.remember-me input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand-blue);
+  cursor: pointer;
+}
+
+.remember-me label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  margin: 0;
 }
 
 .login-card button {

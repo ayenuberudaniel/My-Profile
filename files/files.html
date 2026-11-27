@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Files | Omo Oba</title>
+    <link rel="stylesheet" href="files.css">
+</head>
+
+<body>
+
+    <div class="files">
+
+        <div class="side-bar">
+
+            <div class="logo">
+                <img src="../images/omoba-logo.svg" alt="OMO OBA" class="brand-logo">
+                <span>OMO OBA</span>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="../dashboard/dashboard-index.html" class="nav-item">
+                    <img src="../images/home (1).svg" alt="">
+                    <span>Home</span>
+                </a>
+
+                <a href="files.html" class="nav-item active">
+                    <img src="../images/files (1).svg" alt="">
+                    <span>Files</span>
+                </a>
+
+                <a href="../timetable/timetable.html" class="nav-item">
+                    <img src="../images/timetable.svg" alt="">
+                    <span>Timetable</span>
+                </a>
+
+                <a href="#" class="nav-item">
+                    <img src="../images/notes (1).svg" alt="">
+                    <span>Notes</span>
+                </a>
+
+                <a href="#" class="nav-item">
+                    <img src="../images/tasks (1).svg" alt="">
+                    <span>Tasks</span>
+                </a>
+
+                <a href="#" class="nav-item">
+                    <img src="../images/calendar (1).svg" alt="">
+                    <span>Calendar</span>
+                </a>
+
+                <a href="#" class="nav-item">
+                    <img src="../images/profile.svg" alt="">
+                    <span>Profile</span>
+                </a>
+
+                <a href="#" class="nav-item">
+                    <img src="../images/settings (1).svg" alt="">
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+
+            <button class="logout-btn" id="logoutBtn">
+                <img src="../images/logout.svg" alt="">
+                <span>Logout</span>
+            </button>
+
+        </div>
+
+        <div class="content">
+
+            <div class="head">
+
+                <div class="narrative">
+                    <h1>Files</h1>
+                    <p>Your personal file storage. Organised and easy to access.</p>
+                </div>
+
+                <div class="top-nav">
+
+                    <div class="time" id="time">12:00 AM</div>
+
+                    <div class="theme-toggle" id="themeToggle">
+                        <span class="toggle-icon">☀️</span>
+                        <span class="toggle-icon">🌙</span>
+                        <div class="toggle-slider" id="toggleSlider"></div>
+                    </div>
+
+                    <button class="notification-btn" id="notificationBtn">
+                        <img src="../images/bell.svg" alt="Notifications">
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="search-upload">
+                <input type="search" placeholder="Search files..." class="search" id="searchInput">
+
+                <select class="folder-select" id="folderSelect">
+                    <option value="Assignments">Assignments</option>
+                    <option value="Study Materials">Study Materials</option>
+                    <option value="Projects">Projects</option>
+                    <option value="Others">Others</option>
+                </select>
+
+                <button class="upload-btn" id="uploadBtn">Upload</button>
+                <input type="file" id="fileInput" multiple hidden>
+            </div>
+
+            <div class="cards">
+
+                <div class="card" data-folder="Assignments">
+                    <img src="../images/folder.svg" alt="">
+                    <h3>Assignments</h3>
+                    <p><span class="folder-count">0</span> items</p>
+                </div>
+
+                <div class="card" data-folder="Study Materials">
+                    <img src="../images/folder.svg" alt="">
+                    <h3>Study Materials</h3>
+                    <p><span class="folder-count">0</span> items</p>
+                </div>
+
+                <div class="card" data-folder="Projects">
+                    <img src="../images/folder.svg" alt="">
+                    <h3>Projects</h3>
+                    <p><span class="folder-count">0</span> items</p>
+                </div>
+
+                <div class="card" data-folder="Others">
+                    <img src="../images/folder.svg" alt="">
+                    <h3>Others</h3>
+                    <p><span class="folder-count">0</span> items</p>
+                </div>
+
+            </div>
+
+            <div class="file-list">
+
+                <div class="list-top">
+                    <h2 id="listTitle">All Files</h2>
+                    <button class="clear-filter" id="clearFilter" hidden>Show all</button>
+                </div>
+
+                <div class="file-row file-head">
+                    <span>Name</span>
+                    <span class="col-hide-mobile">Folder</span>
+                    <span class="col-hide-mobile">Size</span>
+                    <span class="col-hide-mobile">Modified</span>
+                    <span>Actions</span>
+                </div>
+
+                <div id="fileRows"></div>
+
+                <p class="empty-state" id="emptyState" hidden></p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="files.js"></script>
+
+</body>
+
+</html>

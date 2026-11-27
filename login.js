@@ -1,9 +1,10 @@
-
 const CORRECT_USERNAME = "ayenuberudaniel@gmail.com";
-const CORRECT_PASSWORD = "moj59236$"; 
+const CORRECT_PASSWORD = "moj59236$";
 
 const form = document.getElementById("loginForm");
 const errorMessage = document.getElementById("errorMessage");
+const passwordInput = document.getElementById("password");
+const toggleIcon = document.getElementById("togglePassword");
 
 form.addEventListener("submit", function (event) {
   event.preventDefault();
@@ -15,8 +16,16 @@ form.addEventListener("submit", function (event) {
     errorMessage.style.color = "#1a3d8f";
     errorMessage.textContent = "✅ Login successful! Redirecting...";
 
+    const rememberMe = document.getElementById("rememberMe").checked;
+
+    if (rememberMe) {
+      localStorage.setItem("isLoggedIn", "true");
+    } else {
+      sessionStorage.setItem("isLoggedIn", "true");
+    }
+
     setTimeout(function () {
-      window.location.href = "index.html";
+      window.location.href = "dashboard/dashboard-index.html";
     }, 1200);
 
   } else {
@@ -24,9 +33,6 @@ form.addEventListener("submit", function (event) {
     errorMessage.textContent = "Incorrect username or password.";
   }
 });
-
-const passwordInput = document.getElementById("password");
-const toggleIcon = document.getElementById("togglePassword");
 
 toggleIcon.addEventListener("click", function () {
   if (passwordInput.type === "password") {
@@ -38,14 +44,12 @@ toggleIcon.addEventListener("click", function () {
   }
 });
 
-
 const themeToggle = document.getElementById("themeToggle");
 const htmlElement = document.documentElement;
 
 const savedTheme = localStorage.getItem("theme");
 if (savedTheme === "dark") {
   htmlElement.setAttribute("data-theme", "dark");
-  
 }
 
 themeToggle.addEventListener("click", function () {
@@ -53,11 +57,9 @@ themeToggle.addEventListener("click", function () {
 
   if (isDark) {
     htmlElement.removeAttribute("data-theme");
-    
     localStorage.setItem("theme", "light");
   } else {
     htmlElement.setAttribute("data-theme", "dark");
-    
     localStorage.setItem("theme", "dark");
   }
 });
